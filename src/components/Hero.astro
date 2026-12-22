@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import drinkPhoto from '../assets/images/drink-praia.jpg';
+import { umbrellaUrl } from '../lib/urls';
+---
+
+<section class="hero">
+	<Image
+		src={drinkPhoto}
+		alt="Mão segurando um drink gelado com limão em frente ao mar"
+		loading="eager"
+		fetchpriority="high"
+		widths={[960, 1900]}
+		sizes="(max-width: 960px) 960px, 100vw"
+	/>
+	<header class="top-bar">
+		<div class="wrap">
+			<a class="brand" href="#top">
+				quiosque <span>maresia</span>
+			</a>
+			<nav class="nav" aria-label="Seções">
+				<a href="#cardapio">Cardápio</a>
+				<a href="#guardasol">Guarda-sol</a>
+				<a href="#onde">Onde fica</a>
+			</nav>
+			<span class="open-badge">Aberto hoje até o pôr do sol</span>
+		</div>
+	</header>
+	<div class="wrap">
+		<h1>Pé na areia, copo gelado.</h1>
+		<p>
+			Porção de peixe frito na hora, caipirinha de fruta da estação e guarda-sol esperando por você
+			na orla de Peruíbe.
+		</p>
+		<a class="btn" href={umbrellaUrl}>
+			Reservar guarda-sol
+		</a>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		min-height: min(780px, 100svh);
+		display: grid;
+		align-items: end;
+		color: #fff;
+	}
+
+	.hero > img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 60% 50%;
+	}
+
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			0deg,
+			rgb(10 53 90 / 88%) 0%,
+			rgb(10 53 90 / 30%) 50%,
+			rgb(10 53 90 / 5%) 78%,
+			rgb(10 53 90 / 45%) 100%
+		);
+	}
+
+	.hero .wrap {
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		padding-bottom: clamp(40px, 8vh, 80px);
+	}
+
+	.top-bar {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 3;
+	}
+
+	.top-bar .wrap {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 6px 28px;
+		min-height: 80px;
+		padding-block: 14px;
+	}
+
+	.nav {
+		display: flex;
+		gap: 6px 26px;
+		margin-left: auto;
+	}
+
+	.nav a {
+		color: #fff;
+		font-weight: 800;
+		text-decoration: none;
+		text-shadow: 0 1px 8px rgb(0 0 0 / 35%);
+	}
+
+	.nav a:hover {
+		color: var(--color-sun);
+	}
+
+	.brand {
+		font-family: var(--font-heading);
+		font-size: 28px;
+		text-decoration: none;
+		color: #fff;
+		text-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+	}
+
+	.brand span {
+		color: var(--color-sun);
+	}
+
+	.open-badge {
+		background: rgb(255 255 255 / 92%);
+		color: var(--color-boat-dark);
+		font-weight: 800;
+		font-size: 14.5px;
+		padding: 8px 14px;
+		border-radius: 999px;
+	}
+
+	.hero h1 {
+		font-size: clamp(54px, 9vw, 120px);
+		max-width: 8em;
+		text-shadow: 0 3px 0 rgb(0 0 0 / 15%);
+	}
+
+	.hero p {
+		font-size: clamp(18px, 1.8vw, 21px);
+		max-width: 30em;
+		margin: 18px 0 28px;
+		color: #eaf2f9;
+	}
+
+	/* Phones: the links get their own row under the name and the badge. */
+	@media (width <= 760px) {
+		.nav {
+			order: 3;
+			width: 100%;
+			margin-left: 0;
+			gap: 6px 22px;
+		}
+	}
+
+	@media (width <= 520px) {
+		.top-bar .wrap {
+			column-gap: 10px;
+		}
+
+		.open-badge {
+			font-size: 12px;
+			padding: 5px 9px;
+		}
+
+		.brand {
+			font-size: 22px;
+		}
+	}
+</style>
